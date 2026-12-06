@@ -173,6 +173,15 @@ section:not(.vis) *,section:not(.vis) *::before{animation-play-state:paused!impo
 .mapcard h3{font:500 20px var(--pf);color:var(--wine)}
 .mapcard p{font:400 12px/1.6 var(--mo);margin-top:4px}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* contacts */
+.contact{padding:5vh 22px 6vh}
+.contact-grid{display:grid;gap:14px;max-width:360px;margin:24px auto 0}
+.contact-card{padding:20px;border:1.5px solid var(--gold);border-radius:18px;background:rgba(251,243,234,.9);box-shadow:0 10px 22px rgba(80,20,30,.12);text-align:center}
+.contact-card .role{font:500 9px var(--mo);letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.contact-card h3{font:500 20px var(--pf);color:var(--wine);margin:5px 0}
+.contact-card .number{font:400 12px var(--mo);letter-spacing:.08em}
+.contact-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.contact-links .btn{margin:14px 0 0;padding:11px 16px;font-size:10px;letter-spacing:.14em}
 /* closing */
 .end{padding:6vh 22px 16vh;text-align:center}
 .end .g{width:80px;margin:0 auto 14px}
@@ -276,7 +285,12 @@ section:not(.vis) *,section:not(.vis) *::before{animation-play-state:paused!impo
     <div class="btns"><a class="btn fill rv" id="dir" target="_blank" rel="noopener">Get directions</a><button class="btn rv" id="copy">Copy venue</button></div>
   </section>
 
-  <section class="end" id="s7">
+  <section class="contact" id="s7">
+    <p class="eyebrow rv">We're here to help</p><h2 class="ttl rv">Contact Us</h2><div class="div"></div>
+    <div class="contact-grid" id="contactCards"></div>
+  </section>
+
+  <section class="end" id="s8">
     <img class="g rv" data-ganesh alt="">
     <h2 class="rv">We can't wait to celebrate with you</h2>
     <p class="rv" id="closing"></p>
@@ -301,6 +315,12 @@ const CONFIG = {
 
   venueName: "Sai Vedika Function hall, Tuni",
   mapsLink: "https://maps.app.goo.gl/QtRA88z4UuNzamUx5?g_st=ac",   // paste your Google Maps link
+
+  whatsappCountryCode: "91",
+  contacts: [
+    {role: "Bride's Father", name: "Kanumuri Subrahmanyam", phone: "9848759577"},
+    {role: "Bride's Brother", name: "Manoj", phone: "8309937722"}
+  ],
 
   // type: mata | haldi | mehendi | sangeet | pheras   (picks the illustration + icon)
   // colour: one colour, or two for a gradient swatch
@@ -381,6 +401,16 @@ $('#dD').textContent=C.dateDay; $('#dM').textContent=C.dateMonth+" "+C.dateYear;
 $('#dY').textContent=C.dateWeekday+" · Muhurtham at "+C.muhurthamTime;
 $('#rDate').textContent=C.reception.day; $('#rTime').textContent=C.reception.time; $('#rPlace').textContent=C.venueName;$('#vName').textContent=C.venueName;
 $('#mapA').href=C.mapsLink; $('#dir').href=C.mapsLink; $('#closing').textContent=C.closing;
+C.contacts.forEach(contact=>{
+  const card=document.createElement('article'); card.className='contact-card rv2';
+  const role=document.createElement('p'); role.className='role'; role.textContent=contact.role;
+  const name=document.createElement('h3'); name.textContent=contact.name;
+  const number=document.createElement('p'); number.className='number'; number.textContent=contact.phone;
+  const links=document.createElement('div'); links.className='contact-links';
+  const call=document.createElement('a'); call.className='btn'; call.href=`tel:${contact.phone}`; call.textContent='Call';
+  const whatsapp=document.createElement('a'); whatsapp.className='btn fill'; whatsapp.href=`https://wa.me/${C.whatsappCountryCode}${contact.phone.replace(/\D/g,'')}`; whatsapp.target='_blank'; whatsapp.rel='noopener'; whatsapp.textContent='WhatsApp';
+  links.append(call,whatsapp); card.append(role,name,number,links); $('#contactCards').append(card);
+});
 
 // function cards
 $('#fest').innerHTML=C.functions.map(f=>{
